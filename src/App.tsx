@@ -1,25 +1,23 @@
-import { useEffect, useState } from "react";
-import type { Schema } from "../amplify/data/resource";
-import { generateClient } from "aws-amplify/data";
+import { useState } from "react";
 
-const client = generateClient<Schema>();
+interface Todo {
+  id: number;
+  content: string;
+}
 
 function App() {
-  const [todos, setTodos] = useState<Array<Schema["Todo"]["type"]>>([]);
-
-  useEffect(() => {
-    client.models.Todo.observeQuery().subscribe({
-      next: (data) => setTodos([...data.items]),
-    });
-  }, []);
+  const [todos, setTodos] = useState<Todo[]>([]);
 
   function createTodo() {
-    client.models.Todo.create({ content: window.prompt("Todo content") });
+    const text = window.prompt("Todo content");
+    if (text) {
+      setTodos([...todos, { id: Date.now(), content: text }]);
+    }
   }
 
   return (
-    <main>
-      <h1>My todos</h1>
+    <main style={{ padding: "2rem", fontFamily: "sans-serif" }}>
+      <h1>Codemy todos</h1>
       <button onClick={createTodo}>+ new</button>
       <ul>
         {todos.map((todo) => (
@@ -27,11 +25,7 @@ function App() {
         ))}
       </ul>
       <div>
-        🥳 App successfully hosted. Try creating a new todo.
-        <br />
-        <a href="https://docs.amplify.aws/react/start/quickstart/#make-frontend-updates">
-          Review next step of this tutorial.
-        </a>
+        🥳 App successfully hosted! Backend will connect once AWS verification completes.
       </div>
     </main>
   );
