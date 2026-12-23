@@ -14,6 +14,9 @@ function App() {
       setTodos([...todos, { id: Date.now(), content: text }]);
     }
   }
+  function deleteTodo(id: number) {
+    setTodos(todos.filter((todo) => todo.id !== id));
+  }
 
   return (
     <main style={{ padding: "2rem", fontFamily: "sans-serif" }}>
