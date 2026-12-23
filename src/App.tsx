@@ -14,6 +14,7 @@ function App() {
       setTodos([...todos, { id: Date.now(), content: text }]);
     }
   }
+
   function deleteTodo(id: number) {
     setTodos(todos.filter((todo) => todo.id !== id));
   }
@@ -22,16 +23,29 @@ function App() {
     <main style={{ padding: "2rem", fontFamily: "sans-serif" }}>
       <h1>Codemy todos</h1>
       <button onClick={createTodo}>+ new</button>
-      <ul>
+      <ul style={{ listStyle: "none", padding: 0, marginTop: "1rem" }}>
         {todos.map((todo) => (
-          <li key={todo.id}>{todo.content}</li>
+          <li
+            key={todo.id}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              marginBottom: "8px",
+            }}
+          >
+            <span>{todo.content}</span>
+            <button onClick={() => deleteTodo(todo.id)}>Delete</button>
+          </li>
         ))}
       </ul>
-      <div>
+      <div style={{ marginTop: "1.5rem" }}>
         🥳 App successfully hosted! Backend will connect once AWS verification completes.
       </div>
     </main>
   );
 }
+
+export default App;
 
 export default App;
